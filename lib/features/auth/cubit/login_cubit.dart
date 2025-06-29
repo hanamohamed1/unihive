@@ -50,7 +50,9 @@ class LoginCubit extends Cubit<LoginState> {
           .signInWithEmailAndPassword(email: email, password: password);
 
       String uid = userCredential.user!.uid;
+      String user = userCredential.user!;
       print('Firebase Auth successful, UID: $uid'); // Debug print
+      print('Firebase Auth successful, user: $user'); // Debug print
 
       // جلب بيانات المستخدم من Firestore
       try {
