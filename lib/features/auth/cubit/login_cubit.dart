@@ -50,9 +50,7 @@ class LoginCubit extends Cubit<LoginState> {
           .signInWithEmailAndPassword(email: email, password: password);
 
       String uid = userCredential.user!.uid;
-      String user = userCredential.user!;
       print('Firebase Auth successful, UID: $uid'); // Debug print
-      print('Firebase Auth successful, user: $user'); // Debug print
 
       // جلب بيانات المستخدم من Firestore
       try {
@@ -72,6 +70,13 @@ class LoginCubit extends Cubit<LoginState> {
           await prefs.setString('userCollege', userData['college'] ?? '');
           
         print('User data and role saved successfully: $role');
+        print('Full user data:');
+        print('Name: ${userData['name'] ?? 'N/A'}');
+        print('Email: ${userData['email'] ?? 'N/A'}');
+        print('Department: ${userData['department'] ?? 'N/A'}');
+        print('Academic Year: ${userData['academic_year'] ?? 'N/A'}');
+        print('University: ${userData['university'] ?? 'N/A'}');
+        print('College: ${userData['college'] ?? 'N/A'}');
         } else {
           print(' No user data found in Firestore for this UID');
         }
