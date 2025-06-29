@@ -1,0 +1,103 @@
+# ============================================
+# 📦 General System / OS / Miscellaneous Files
+# ============================================
+*.class
+*.log
+*.pyc
+*.swp
+*.lock
+.DS_Store
+.atom/
+.history
+.svn/
+migrate_working_dir/
+.build/
+.buildlog/
+
+# ============================================
+# 🧠 Dart & Flutter
+# ============================================
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+build/
+coverage/
+*.symbols
+*.map.json
+
+# ============================================
+# 📱 Android
+# ============================================
+android/.gradle/
+android/app/build/
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/key.properties
+.gradle/
+*.apk
+*.aab
+*.so
+
+# ============================================
+# 🍏 iOS & macOS
+# ============================================
+ios/Pods/
+ios/Flutter/
+ios/Runner.xcworkspace/
+ios/DerivedData/
+ios/.symlinks/
+ios/.generated/
+macos/
+macos/Flutter/
+*.ipa
+
+# ============================================
+# 🧱 Web
+# ============================================
+web/.dart_tool/
+web/.packages
+
+# ============================================
+# 🖥️ Windows/Linux/Desktop
+# ============================================
+windows/
+linux/
+*.dll
+*.exe
+*.dylib
+
+# ============================================
+# 🧰 IDEs
+# ============================================
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VS Code — can be uncommented if you want to ignore it
+.vscode/
+
+# Xcode
+*.xcworkspace
+*.xcuserstate
+*.xcuserdata/
+
+# ============================================
+# 🔒 Secrets & Envs
+# ============================================
+.env
+.env.*
+firebase.json
+google-services.json
+ios/Runner/GoogleService-Info.plist
+
+# ============================================
+# ♻️ Wrapper
+# ============================================
+wrapper/
+caches/
