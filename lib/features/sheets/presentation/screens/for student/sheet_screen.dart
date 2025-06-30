@@ -114,7 +114,6 @@ class _SheetStudentScreenState extends State<SheetStudentScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(),
     );
   }
 
@@ -216,92 +215,6 @@ class _SheetStudentScreenState extends State<SheetStudentScreen> {
     );
   }
 
-  Widget _buildBottomNav() {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color.fromRGBO(16, 48, 84, 1),
-        border: Border(
-          top: BorderSide(
-            color: Colors.white.withAlpha((0.2 * 255).toInt()),
-            width: 1,
-          ),
-        ),
-      ),
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildNavItem(0, Icons.home, 'Home'),
-              _buildNavItem(1, Icons.menu_book, 'Library'),
-              _buildNavItem(2, Icons.assignment, 'Sheets'),
-              _buildNavItem(3, Icons.chat, 'Chat'),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNavItem(int index, IconData icon, String label) {
-    final bool isActive = _currentIndex == index;
-    return GestureDetector(
-      onTap: () {
-        if (index == 0) {
-          Navigator.pushReplacementNamed(context, '/home');
-        } else if (index == 1) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => const LibraryScreen()),
-          );
-        } else if (index == 2) {
-          setState(() {
-            _currentIndex = index;
-          });
-        } else if (index == 3) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-                builder: (context) => StudentChatGroupsListScreen()),
-          );
-        }
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: isActive
-              ? const Color.fromRGBO(40, 70, 110, 1)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(30),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              color: isActive
-                  ? Colors.white
-                  : Colors.white.withAlpha((0.7 * 255).toInt()),
-              size: 24,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: TextStyle(
-                color: isActive
-                    ? Colors.white
-                    : Colors.white.withAlpha((0.7 * 255).toInt()),
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   Widget _buildSheetCard(
     BuildContext context,

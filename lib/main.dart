@@ -81,7 +81,7 @@ class MyApp extends StatelessWidget {
                 iconTheme: const IconThemeData(color: Colors.white),
               ),
               scaffoldBackgroundColor: AppTheme.backgroundColor,
-              cardTheme: CardTheme(
+              cardTheme: CardThemeData(
                 color: AppTheme.cardColor,
                 elevation: 2,
                 shape: RoundedRectangleBorder(
@@ -112,7 +112,7 @@ class MyApp extends StatelessWidget {
                 iconTheme: IconThemeData(color: AppTheme.darkTextPrimary),
               ),
               scaffoldBackgroundColor: AppTheme.darkBackground,
-              cardTheme: CardTheme(
+              cardTheme: CardThemeData(
                 color: AppTheme.darkCard,
                 elevation: 2,
                 shape: RoundedRectangleBorder(
