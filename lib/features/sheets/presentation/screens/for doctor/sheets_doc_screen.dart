@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:unihive/features/sheets/cubit/sheet_cubit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:unihive/features/auth/cubit/splash_cubit.dart';
 import 'package:unihive/features/Home/presentation/screens/home_screen.dart';
 import 'package:unihive/features/profile/presentation/screens/profile_screen.dart';
 
@@ -131,92 +131,95 @@ class _SheetsDoctorScreenState extends State<SheetsDoctorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          stops: [0.5, 1],
-          colors: <Color>[Colors.transparent, Color.fromRGBO(16, 48, 84, 0.8)],
-        ),
-      ),
-      child: Scaffold(
-        extendBodyBehindAppBar: true,
-        backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          title: IconButton(
-            onPressed: () {},
-            icon: Icon(
-              Icons.arrow_back_ios,
-              size: 50,
-              color: Color.fromRGBO(16, 48, 84, 1),
-            ),
+    return BlocProvider(
+      create: (context) => SheetCubit(),
+      child: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [0.5, 1],
+            colors: <Color>[Colors.transparent, Color.fromRGBO(16, 48, 84, 0.8)],
           ),
         ),
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(25.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 25.0),
-                  child: Text(
-                    'Sheets',
-                    style: TextStyle(
-                      fontSize: 40,
-                      fontWeight: FontWeight.w900,
-                      color: Color.fromRGBO(16, 48, 84, 1),
+        child: Scaffold(
+          extendBodyBehindAppBar: true,
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            title: IconButton(
+              onPressed: () {},
+              icon: Icon(
+                Icons.arrow_back_ios,
+                size: 50,
+                color: Color.fromRGBO(16, 48, 84, 1),
+              ),
+            ),
+          ),
+          body: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(25.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 25.0),
+                    child: Text(
+                      'Sheets',
+                      style: TextStyle(
+                        fontSize: 40,
+                        fontWeight: FontWeight.w900,
+                        color: Color.fromRGBO(16, 48, 84, 1),
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(height: 30.0),
-                Center(
-                  child: ElevatedButton(
-                    onPressed: () => _showAddSheetDialog(context),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color.fromRGBO(16, 48, 84, 1),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 25.0,
-                        vertical: 16,
-                      ),
-                      elevation: 4,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SvgPicture.asset('images/add.svg'),
-                        SizedBox(width: 12),
-                        Text(
-                          'add the new sheet',
-                          style: TextStyle(
-                            fontSize: 25,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
+                  SizedBox(height: 30.0),
+                  Center(
+                    child: ElevatedButton(
+                      onPressed: () => _showAddSheetDialog(context),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color.fromRGBO(16, 48, 84, 1),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
                         ),
-                      ],
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 25.0,
+                          vertical: 16,
+                        ),
+                        elevation: 4,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SvgPicture.asset('images/add.svg'),
+                          SizedBox(width: 12),
+                          Text(
+                            'add the new sheet',
+                            style: TextStyle(
+                              fontSize: 25,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(height: 30.0),
-                Expanded(
-                  child: BlocBuilder<SheetCubit, SheetState>(
-                    builder: (context, state) {
-                      return ListView.builder(
-                        itemCount: state.submittedSheets.length,
-                        itemBuilder: (context, index) {
-                          final sheet = state.submittedSheets[index];
-                          return _buildSheetCard(sheet);
-                        },
-                      );
-                    },
+                  SizedBox(height: 30.0),
+                  Expanded(
+                    child: BlocBuilder<SheetCubit, SheetState>(
+                      builder: (context, state) {
+                        return ListView.builder(
+                          itemCount: state.submittedSheets.length,
+                          itemBuilder: (context, index) {
+                            final sheet = state.submittedSheets[index];
+                            return _buildSheetCard(sheet);
+                          },
+                        );
+                      },
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -375,134 +378,6 @@ class _SheetsDoctorScreenState extends State<SheetsDoctorScreen> {
     );
   }
 
-  Widget _buildBody() {
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          stops: [0.5, 1],
-          colors: <Color>[Colors.transparent, Color.fromRGBO(16, 48, 84, 0.8)],
-        ),
-      ),
-      child: Scaffold(
-        extendBodyBehindAppBar: true,
-        backgroundColor: Colors.transparent,
-        body: SafeArea(
-          child: Column(
-            children: [
-              _buildHeader(),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.all(25.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(start: 25.0),
-                          child: Text(
-                            'Sheets',
-                            style: TextStyle(
-                              fontSize: 40,
-                              fontWeight: FontWeight.w900,
-                              color: Color.fromRGBO(16, 48, 84, 1),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 30.0),
-                        Center(
-                          child: ElevatedButton(
-                            onPressed: () => _showAddSheetDialog(context),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Color.fromRGBO(16, 48, 84, 1),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 25.0,
-                                vertical: 16,
-                              ),
-                              elevation: 4,
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                SvgPicture.asset('images/add.svg'),
-                                SizedBox(width: 12),
-                                Text(
-                                  'add the new sheet',
-                                  style: TextStyle(
-                                    fontSize: 25,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 30.0),
-                        BlocBuilder<SheetCubit, SheetState>(
-                          builder: (context, state) {
-                            if (state.submittedSheets.isEmpty) {
-                              return SizedBox(
-                                height: MediaQuery.of(context).size.height * 0.6,
-                                child: Center(
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        Icons.assignment_outlined,
-                                        size: 80,
-                                        color: Color.fromRGBO(16, 48, 84, 0.5),
-                                      ),
-                                      SizedBox(height: 20),
-                                      Text(
-                                        'No sheets available yet',
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          color: Color.fromRGBO(16, 48, 84, 0.7),
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      SizedBox(height: 10),
-                                      Text(
-                                        'Check back later for new assignments',
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          color: Color.fromRGBO(16, 48, 84, 0.5),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            }
-
-                            return Column(
-                              children: state.submittedSheets
-                                  .asMap()
-                                  .entries
-                                  .map((entry) {
-                                final index = entry.key;
-                                final sheet = entry.value;
-                                return _buildSheetCard(sheet);
-                              }).toList(),
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 
   void _showAddSheetDialog(BuildContext context) {
     String? selectedLevel;
