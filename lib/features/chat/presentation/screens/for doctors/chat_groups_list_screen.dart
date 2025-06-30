@@ -47,29 +47,18 @@ class _ChatGroupsListScreenState extends State<ChatGroupsListScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Top section with UniHive and back button
+            // Top section with title
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(
-                      Icons.arrow_back_ios_new,
-                      color: Colors.white,
-                      size: 28,
-                    ),
-                    onPressed: () => Navigator.pop(context),
+              child: Center(
+                child: const Text(
+                  'My Created Groups',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
                   ),
-                  const SizedBox(width: 8),
-                  const Text(
-                    'My Created Groups',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
             // Separated body section for chat groups list
