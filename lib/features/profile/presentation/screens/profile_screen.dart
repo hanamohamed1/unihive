@@ -388,7 +388,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             userRole = profileState.userRole;
           }
 
-          if (userRole == 'Doctor') {
+          if (userRole == 'doctor') {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(builder: (context) => LibraryScreenD()),

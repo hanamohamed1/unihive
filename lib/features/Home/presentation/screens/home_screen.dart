@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:unihive/features/auth/cubit/auth_cubit.dart';
 import 'package:flutter/services.dart';
 import 'dart:ui';
 import 'package:flutter/cupertino.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:unihive/features/library/presentation/screens/for%20students/home_library_s_screen.dart';
+import 'package:unihive/features/library/presentation/screens/for%20doctors/home_library_d_screen.dart';
 import 'package:unihive/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:unihive/features/profile/presentation/screens/profile_screen.dart';
 import 'package:unihive/features/sheets/presentation/screens/for%20student/sheet_screen.dart';
+import 'package:unihive/features/sheets/presentation/screens/for%20doctor/sheets_doc_screen.dart';
 import 'package:unihive/features/chat/presentation/screens/for%20students/student_chat_groups_list_screen.dart';
+import 'package:unihive/features/chat/presentation/screens/for%20doctors/chat_groups_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -18,34 +24,53 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
-  late final List<Widget> _pages;
+  List<Widget> _pages = [const Center(child: CircularProgressIndicator())];
 
   @override
   void initState() {
     super.initState();
-    _pages = [
-      HomeContent(
-        onNavigate: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-      ),
-      const LibraryScreen(),
-      SheetStudentScreen(),
-      StudentChatGroupsListScreen(),
-    ];
+    _loadUserRole();
+  }
+
+  Future<void> _loadUserRole() async {
+    final prefs = await SharedPreferences.getInstance();
+    final role = prefs.getString('userRole');
+    
+    setState(() {
+      _pages = [
+        HomeContent(
+          onNavigate: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+        ),
+        role == 'doctor'
+          ? const LibraryScreenD()
+          : const LibraryScreen(),
+        role == 'doctor'
+          ? const SheetsDoctorScreen()
+          : const SheetsDoctorScreen(),
+        role == 'doctor'
+          ? const ChatGroupsListScreen()
+          : const StudentChatGroupsListScreen(),
+      ];
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _pages[_currentIndex],
+      body: _pages.isNotEmpty
+          ? _pages[_currentIndex]
+          : const Center(child: CircularProgressIndicator()),
       bottomNavigationBar: _buildBottomNav(),
     );
   }
 
   Widget _buildBottomNav() {
+    final role = BlocProvider.of<AuthCubit>(context).role;
+    
     return Container(
       decoration: BoxDecoration(
         color: const Color.fromRGBO(16, 48, 84, 1),
@@ -64,8 +89,12 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               _buildNavItem(0, Icons.home, 'Home'),
               _buildNavItem(1, Icons.menu_book, 'Library'),
-              _buildNavItem(2, Icons.assignment, 'Sheets'),
-              _buildNavItem(3, Icons.chat, 'Chat'),
+              _buildNavItem(2,
+                role == 'doctor' ? Icons.assignment_add : Icons.assignment,
+                role == 'doctor' ? 'Create Sheets' : 'Sheets'),
+              _buildNavItem(3,
+                role == 'doctor' ? Icons.groups : Icons.chat,
+                role == 'doctor' ? 'Groups' : 'Chat'),
             ],
           ),
         ),

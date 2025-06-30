@@ -57,7 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               context.read<ProfileCubit>().loadUserData(); // تحميل البيانات
 
-              if (role == 'Doctor') {
+              if (role == 'doctor') {
                 Navigator.pushNamedAndRemoveUntil(
                     context, '/Dlibrary', (route) => false);
               } else {

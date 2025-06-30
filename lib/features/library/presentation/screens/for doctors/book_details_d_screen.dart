@@ -223,7 +223,7 @@ class _BookDetailsDScreenState extends State<BookDetailsDScreen>
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                       const SizedBox(height: 8),
-                                      // Doctor Name
+                                      // doctor Name
                                       Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
