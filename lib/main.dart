@@ -10,6 +10,7 @@ import 'package:unihive/features/auth/presentation/screens/splash_screen.dart';
 import 'package:unihive/features/auth/cubit/login_cubit.dart';
 import 'package:unihive/features/chat/presentation/screens/for%20doctors/chat_groups_list_screen.dart';
 import 'package:unihive/features/chat/presentation/screens/for%20doctors/create_group_screen.dart';
+import 'package:unihive/features/chat/presentation/screens/for%20doctors/chat_groups_list_screen.dart';
 import 'package:unihive/features/chat/presentation/screens/for%20students/student_chat_groups_list_screen.dart';
 import 'package:unihive/features/library/presentation/screens/for%20doctors/book_details_d_screen.dart';
 import 'package:unihive/features/library/presentation/screens/for%20doctors/home_library_d_screen.dart';
@@ -148,7 +149,7 @@ class MyApp extends StatelessWidget {
             home: SplashScreen(),
             routes: {
               '/home': (context) => HomeScreen(),
-              '/student-chat': (context) => StudentChatGroupsListScreen(),
+              '/student-chat': (context) => ChatGroupsListScreen(),
               // '/chatlist':(context)=> SubjectsListScreen(),
               '/settings': (context) => const SettingsScreen(),
               '/about': (context) => const AboutUs(),

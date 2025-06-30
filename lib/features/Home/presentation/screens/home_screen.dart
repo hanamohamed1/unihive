@@ -50,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
           : const LibraryScreen(),
         role == 'doctor'
           ? const SheetsDoctorScreen()
-          : const SheetsDoctorScreen(),
+          : const SheetStudentScreen(),
         role == 'doctor'
           ? const ChatGroupsListScreen()
           : const StudentChatGroupsListScreen(),
