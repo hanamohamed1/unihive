@@ -59,7 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               if (role == 'doctor') {
                 Navigator.pushNamedAndRemoveUntil(
-                    context, '/Dlibrary', (route) => false);
+                    context, '/home', (route) => false);
               } else {
                 Navigator.pushNamedAndRemoveUntil(
                     context, '/home', (route) => false);
