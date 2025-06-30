@@ -68,6 +68,7 @@ class LoginCubit extends Cubit<LoginState> {
           await prefs.setString('userLevel', userData['academic_year'] ?? '');
           await prefs.setString('userUniversity', userData['university'] ?? '');
           await prefs.setString('userCollege', userData['college'] ?? '');
+          await prefs.setString('userRole', userData['role'] ?? '');
           
         print('User data and role saved successfully: $role');
         print('Full user data:');
@@ -77,6 +78,7 @@ class LoginCubit extends Cubit<LoginState> {
         print('Academic Year: ${userData['academic_year'] ?? 'N/A'}');
         print('University: ${userData['university'] ?? 'N/A'}');
         print('College: ${userData['college'] ?? 'N/A'}');
+        print('Role: $role');
         } else {
           print(' No user data found in Firestore for this UID');
         }
