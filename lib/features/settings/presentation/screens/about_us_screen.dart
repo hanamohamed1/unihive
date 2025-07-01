@@ -3,7 +3,7 @@ import 'package:unihive/core/utils/app_theme.dart';
 import 'package:unihive/core/widgets/main_app_bar.dart';
 
 class AboutUs extends StatelessWidget {
-  const AboutUs({Key? key}) : super(key: key);
+  const AboutUs({super.key});
 
   @override
   Widget build(BuildContext context) {

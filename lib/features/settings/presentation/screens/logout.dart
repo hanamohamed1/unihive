@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:unihive/core/utils/app_theme.dart';
 import 'package:unihive/features/settings/cubit/settings_cubit.dart';
 import 'package:unihive/features/auth/presentation/screens/splash_screen.dart';
-import 'package:unihive/features/profile/cubit/profile_cubit.dart';
 
 class LogoutDialog {
   static void show(BuildContext context) {

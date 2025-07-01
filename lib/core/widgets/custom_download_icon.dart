@@ -7,12 +7,12 @@ class CustomDownloadIcon extends StatelessWidget {
   final bool isLoading;
 
   const CustomDownloadIcon({
-    Key? key,
+    super.key,
     required this.onPressed,
     this.size = 28,
     this.color,
     this.isLoading = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

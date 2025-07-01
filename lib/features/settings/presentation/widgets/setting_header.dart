@@ -1,9 +1,8 @@
 // widgets/settings_header.dart
 import 'package:flutter/material.dart';
-import 'package:unihive/core/utils/app_theme.dart';
 
 class SettingsHeader extends StatelessWidget {
-  const SettingsHeader({Key? key}) : super(key: key);
+  const SettingsHeader({super.key});
 
   @override
   Widget build(BuildContext context) {

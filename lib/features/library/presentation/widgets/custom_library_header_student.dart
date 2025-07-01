@@ -5,10 +5,10 @@ class CustomLibraryHeader extends StatelessWidget {
   final String bookImageAsset;
 
   const CustomLibraryHeader({
-    Key? key,
+    super.key,
     this.height = 170,
     required this.bookImageAsset,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

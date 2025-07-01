@@ -16,14 +16,14 @@ class BookDetailsScreen extends StatefulWidget {
   final String imagePath;
 
   const BookDetailsScreen({
-    Key? key,
+    super.key,
     required this.title,
     required this.imageUrl,
     required this.bookTitle,
     required this.bookUrl,
     required this.examUrl,
     required this.imagePath,
-  }) : super(key: key);
+  });
 
   @override
   State<BookDetailsScreen> createState() => _BookDetailsScreenState();
@@ -436,8 +436,7 @@ class _BlueNavCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
-    Key? key,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:unihive/features/sheets/cubit/sheet_cubit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:file_picker/file_picker.dart';
-import 'package:unihive/features/profile/presentation/screens/profile_screen.dart';
 
 class SheetsDoctorScreen extends StatefulWidget {
   const SheetsDoctorScreen({super.key});

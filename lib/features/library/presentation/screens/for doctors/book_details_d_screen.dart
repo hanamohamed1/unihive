@@ -3,7 +3,6 @@ import 'package:unihive/features/library/presentation/screens/for%20doctors/exam
 import 'package:unihive/features/library/presentation/screens/for%20doctors/materials_doctors_screens.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:unihive/core/widgets/main_app_bar.dart';
-import 'package:flutter/services.dart';
 
 class BookDetailsDScreen extends StatefulWidget {
   final String title;
@@ -16,7 +15,7 @@ class BookDetailsDScreen extends StatefulWidget {
   final String subjectDescription;
 
   const BookDetailsDScreen({
-    Key? key,
+    super.key,
     required this.title,
     required this.imageUrl,
     required this.bookTitle,
@@ -25,7 +24,7 @@ class BookDetailsDScreen extends StatefulWidget {
     required this.imagePath,
     required this.doctorName,
     required this.subjectDescription,
-  }) : super(key: key);
+  });
 
   @override
   State<BookDetailsDScreen> createState() => _BookDetailsDScreenState();
@@ -505,8 +504,7 @@ class _BlueNavCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
-    Key? key,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

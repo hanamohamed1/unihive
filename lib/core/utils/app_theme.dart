@@ -63,7 +63,6 @@ class AppTheme {
       primary: primaryBlue,
       secondary: secondaryBlue,
       surface: cardColor,
-      background: backgroundColor,
     ),
     textTheme: const TextTheme(
       headlineLarge: TextStyle(color: textPrimary),
@@ -84,7 +83,6 @@ class AppTheme {
       primary: darkPrimaryBlue,
       secondary: secondaryBlue,
       surface: darkCard,
-      background: darkBackground,
     ),
     textTheme: const TextTheme(
       headlineLarge: TextStyle(color: darkTextPrimary),

@@ -12,7 +12,7 @@ class SettingCard extends StatefulWidget {
   final int index; // Add index for staggered animation
 
   const SettingCard({
-    Key? key,
+    super.key,
     required this.icon,
     required this.title,
     required this.subtitle,
@@ -20,7 +20,7 @@ class SettingCard extends StatefulWidget {
     this.titleColor,
     this.onTap,
     this.index = 0, // Default to 0 if not provided
-  }) : super(key: key);
+  });
 
   @override
   State<SettingCard> createState() => _SettingCardState();

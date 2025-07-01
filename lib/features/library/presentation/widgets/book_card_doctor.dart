@@ -2,7 +2,6 @@ import 'dart:ui';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 class BookCardD extends StatelessWidget {
   final String title;
@@ -12,13 +11,13 @@ class BookCardD extends StatelessWidget {
   final VoidCallback onDownload;
 
   const BookCardD({
-    Key? key,
+    super.key,
     required this.title,
     required this.imagePath,
     required this.description,
     required this.onTap,
     required this.onDownload,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

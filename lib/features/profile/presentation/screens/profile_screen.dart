@@ -443,7 +443,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final pickedFile = await picker.pickImage(source: source);
     if (pickedFile != null) {
       setState(() {
-        image = File(pickedFile.path!);
+        image = File(pickedFile.path);
       });
       context.read<ProfileCubit>().updateProfileImage(image!);
     }

@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:unihive/features/sheets/cubit/sheet_cubit.dart';
-import 'package:unihive/features/library/presentation/screens/for students/home_library_s_screen.dart';
-import 'package:unihive/features/Home/presentation/screens/home_screen.dart';
-import 'package:unihive/features/chat/presentation/screens/for students/student_chat_groups_list_screen.dart';
 import 'package:unihive/features/profile/presentation/screens/profile_screen.dart';
 
 class SheetStudentScreen extends StatefulWidget {
@@ -15,7 +12,7 @@ class SheetStudentScreen extends StatefulWidget {
 }
 
 class _SheetStudentScreenState extends State<SheetStudentScreen> {
-  int _currentIndex = 2; // Sheets tab index
+  final int _currentIndex = 2; // Sheets tab index
 
   @override
   Widget build(BuildContext context) {
