@@ -13,6 +13,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
   final _formKey = GlobalKey<FormState>();
   final _groupNameController = TextEditingController();
   final _descriptionController = TextEditingController();
+  bool _isCreating = false;
 
   @override
   void dispose() {
@@ -23,15 +24,29 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
 
   Future<void> _createGroup() async {
     if (_formKey.currentState!.validate()) {
-      await FirebaseChatService.createGroup(
-        _groupNameController.text.trim(),
-        _descriptionController.text.trim(),
-      );
-
-      Navigator.pop(context, {
-        'name': _groupNameController.text.trim(),
-        'description': _descriptionController.text.trim(),
+      setState(() {
+        _isCreating = true;
       });
+      
+      try {
+        await FirebaseChatService.createGroup(
+          _groupNameController.text.trim(),
+          _descriptionController.text.trim(),
+        );
+
+        if (mounted) {
+          Navigator.pop(context, {
+            'name': _groupNameController.text.trim(),
+            'description': _descriptionController.text.trim(),
+          });
+        }
+      } finally {
+        if (mounted) {
+          setState(() {
+            _isCreating = false;
+          });
+        }
+      }
     }
   }
 
@@ -115,7 +130,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
-                            onPressed: _createGroup,
+                            onPressed: _isCreating ? null : _createGroup,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF223A5E),
                               padding: const EdgeInsets.symmetric(vertical: 16),

@@ -26,7 +26,7 @@ class LoginCubit extends Cubit<LoginState> {
     bool rememberMe = false,
   }) async {
     emit(LoginLoading());
-    
+
     try {
       // Validate inputs
       final validationError = _validateInputs(email, password);
@@ -100,7 +100,7 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-  // Saves user data to SharedPreferences
+  // Saves user data to SharedPreferences and updates Firebase user profile
   Future<void> _saveUserData(String uid, String email) async {
     try {
       final doc = await _firestore.collection('users').doc(uid).get();
@@ -108,9 +108,14 @@ class LoginCubit extends Cubit<LoginState> {
 
       if (userData != null) {
         final prefs = await SharedPreferences.getInstance();
+        final userName = userData['name'] ?? '';
+
+        // Update Firebase user profile with name
+        await _auth.currentUser?.updateDisplayName(userName);
+
         await Future.wait([
           prefs.setString('userRole', userData['role'] ?? ''),
-          prefs.setString('userName', userData['name'] ?? ''),
+          prefs.setString('userName', userName),
           prefs.setString('userEmail', userData['email'] ?? ''),
           prefs.setString('userDepartment', userData['department'] ?? ''),
           prefs.setString('userLevel', userData['academic_year'] ?? ''),
@@ -118,18 +123,19 @@ class LoginCubit extends Cubit<LoginState> {
           prefs.setString('userCollege', userData['college'] ?? ''),
         ]);
 
-        print('User data saved: ${userData['name']} (${userData['role']})');
-      }
-      else {
+        print('User data saved: $userName (${userData['role']})');
+      } else {
         emit(LoginError('User data not found'));
       }
     } catch (e) {
       // Silently fail - user can still login without this data
+      print('Error saving user data: $e');
     }
   }
 
   // Handles remember me functionality
-  Future<void> _handleRememberMe(bool rememberMe, String email, String password) async {
+  Future<void> _handleRememberMe(
+      bool rememberMe, String email, String password) async {
     if (rememberMe) {
       await _saveLoginCredentials(email, password);
     } else {

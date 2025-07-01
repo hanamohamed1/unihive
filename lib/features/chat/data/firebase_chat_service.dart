@@ -46,15 +46,29 @@ class FirebaseChatService {
 
   // Create a new chat group
   static Future<void> createGroup(String name, String description) async {
-    final userName = await currentUserName;
+    final user = FirebaseAuth.instance.currentUser;
+    final adminName = user?.displayName ?? await currentUserName;
+    
+    // Check if group already exists with same name and admin
+    final existingGroup = await _firestore.collection('chat_groups')
+        .where('name', isEqualTo: name)
+        .where('adminId', isEqualTo: currentUserId)
+        .limit(1)
+        .get();
+
+    if (existingGroup.docs.isNotEmpty) {
+      throw Exception('Group already exists');
+    }
+    
     await _firestore.collection('chat_groups').add({
       'name': name,
       'description': description,
       'adminId': currentUserId,
-      'adminName': userName,
+      'adminName': adminName,
       'members': [currentUserId],
       'memberCount': 1,
       'createdAt': Timestamp.now(),
+      'uniqueKey': '${currentUserId}_${name.hashCode}',
     });
   }
 
