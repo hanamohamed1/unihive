@@ -10,7 +10,6 @@ import 'package:unihive/features/auth/presentation/screens/splash_screen.dart';
 import 'package:unihive/features/auth/cubit/login_cubit.dart';
 import 'package:unihive/features/chat/presentation/screens/for%20doctors/chat_groups_list_screen.dart';
 import 'package:unihive/features/chat/presentation/screens/for%20doctors/create_group_screen.dart';
-import 'package:unihive/features/chat/presentation/screens/for%20doctors/chat_groups_list_screen.dart';
 import 'package:unihive/features/chat/presentation/screens/for%20students/student_chat_groups_list_screen.dart';
 import 'package:unihive/features/library/presentation/screens/for%20doctors/book_details_d_screen.dart';
 import 'package:unihive/features/library/presentation/screens/for%20doctors/home_library_d_screen.dart';
@@ -32,10 +31,10 @@ import 'package:unihive/features/library/cubit/library_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Initialize Firebase with error handling
+
   try {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform);
     runApp(const MyApp());
   } catch (e) {
     runApp(
@@ -69,7 +68,6 @@ class MyApp extends StatelessWidget {
       ],
       child: BlocBuilder<ThemeCubit, ThemeState>(
         builder: (context, themeState) {
-          // Show loading screen while theme is loading
           if (themeState.isLoading) {
             return MaterialApp(
               debugShowCheckedModeBanner: false,
@@ -85,9 +83,8 @@ class MyApp extends StatelessWidget {
           return MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: AppTheme.lightTheme.copyWith(
-              textTheme: GoogleFonts.robotoTextTheme(
-                AppTheme.lightTheme.textTheme,
-              ),
+              textTheme:
+                  GoogleFonts.robotoTextTheme(AppTheme.lightTheme.textTheme),
               iconTheme: IconThemeData(color: AppTheme.primaryBlue, size: 28),
               appBarTheme: AppBarTheme(
                 backgroundColor: AppTheme.primaryBlue,
@@ -115,9 +112,8 @@ class MyApp extends StatelessWidget {
               ),
             ),
             darkTheme: AppTheme.darkTheme.copyWith(
-              textTheme: GoogleFonts.robotoTextTheme(
-                AppTheme.darkTheme.textTheme,
-              ),
+              textTheme:
+                  GoogleFonts.robotoTextTheme(AppTheme.darkTheme.textTheme),
               iconTheme:
                   IconThemeData(color: AppTheme.darkPrimaryBlue, size: 28),
               appBarTheme: AppBarTheme(
@@ -150,29 +146,10 @@ class MyApp extends StatelessWidget {
             routes: {
               '/home': (context) => HomeScreen(),
               '/student-chat': (context) => ChatGroupsListScreen(),
-              // '/chatlist':(context)=> SubjectsListScreen(),
               '/settings': (context) => const SettingsScreen(),
               '/about': (context) => const AboutUs(),
               '/library': (context) => LibraryScreen(),
-              //   '/book-details':
-              //     (context) =>  BookDetailsScreen(
-              //       imageUrl: '',
-              //       title: '',
-              //       bookTitle: '',
-              //       bookUrl: '',
-              //       examUrl: '',
-              //       imagePath: '',
-              //     ),
               '/Dlibrary': (context) => LibraryScreenD(),
-              // '/book-detailsD':
-              //     (context) =>  BookDetailsDScreen(
-              //       imageUrl: '',
-              //       title: '',
-              //       bookTitle: '',
-              //       bookUrl: '',
-              //       examUrl: '',
-              //       imagePath: '',
-              //     ),
               '/examD': (context) => ExamsDoctorsScreen(),
               '/materialD': (context) => MaterialsDoctorsScreens(),
               '/sheet': (context) => SheetStudentScreen(),
