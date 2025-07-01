@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:unihive/features/chat/data/firebase_chat_service.dart';
 
 class ChatScreen extends StatefulWidget {
+  final String groupId;
   final String groupName;
 
-  const ChatScreen({super.key, required this.groupName});
+  const ChatScreen({super.key, required this.groupId, required this.groupName});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -15,7 +18,6 @@ class _ChatScreenState extends State<ChatScreen>
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
   final TextEditingController _messageController = TextEditingController();
-  final List<Map<String, String>> _messages = [];
 
   @override
   void initState() {
@@ -42,11 +44,12 @@ class _ChatScreenState extends State<ChatScreen>
     super.dispose();
   }
 
-  void _sendMessage() {
+  Future<void> _sendMessage() async {
     if (_messageController.text.trim().isNotEmpty) {
-      setState(() {
-        _messages.add({'text': _messageController.text.trim(), 'sender': 'Me'});
-      });
+      await FirebaseChatService.sendMessage(
+        groupId: widget.groupId,
+        text: _messageController.text.trim(),
+      );
       _messageController.clear();
     }
   }
@@ -54,112 +57,139 @@ class _ChatScreenState extends State<ChatScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1A2B47), // Dark blue background
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Chat Header (similar to previous headers)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(
-                      Icons.arrow_back_ios_new,
+        backgroundColor: const Color(0xFF1A2B47),
+        body: SafeArea(
+            child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            child: Row(
+              children: [
+                IconButton(
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new,
+                    color: Colors.white,
+                    size: 28,
+                  ),
+                  onPressed: () => Navigator.pop(context),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    widget.groupName,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
                       color: Colors.white,
-                      size: 28,
                     ),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      widget.groupName,
-                      style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // Chat Body
-            Expanded(
-              child: Container(
-                decoration: const BoxDecoration(
-                  color: Colors.white, // White background for chat messages
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(30),
-                    topRight: Radius.circular(30),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                child: Column(
-                  children: [
+              ],
+            ),
+          ),
+          Expanded(
+              child: Container(
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(30),
+                      topRight: Radius.circular(30),
+                    ),
+                  ),
+                  child: Column(children: [
                     Expanded(
                       child: FadeTransition(
                         opacity: _fadeAnimation,
                         child: SlideTransition(
                           position: _slideAnimation,
-                          child: ListView.builder(
-                            padding: const EdgeInsets.all(16),
-                            itemCount: _messages.length,
-                            itemBuilder: (context, index) {
-                              final message = _messages[index];
-                              final isMe = message['sender'] == 'Me';
-                              return Align(
-                                alignment:
-                                    isMe
+                          child: StreamBuilder<QuerySnapshot>(
+                            stream:
+                                FirebaseChatService.getMessages(widget.groupId),
+                            builder: (context, snapshot) {
+                              if (snapshot.hasError) {
+                                return const Center(
+                                    child: Text('Error loading messages'));
+                              }
+
+                              if (snapshot.connectionState ==
+                                  ConnectionState.waiting) {
+                                return const Center(
+                                    child: CircularProgressIndicator());
+                              }
+
+                              final messages = snapshot.data!.docs;
+                              return ListView.builder(
+                                padding: const EdgeInsets.all(16),
+                                itemCount: messages.length,
+                                itemBuilder: (context, index) {
+                                  final message = messages[index].data()
+                                      as Map<String, dynamic>;
+                                  final isMe = message['senderId'] ==
+                                      FirebaseChatService.currentUserId;
+                                  return Align(
+                                    alignment: isMe
                                         ? Alignment.centerRight
                                         : Alignment.centerLeft,
-                                child: Container(
-                                  margin: const EdgeInsets.symmetric(
-                                    vertical: 4,
-                                    horizontal: 8,
-                                  ),
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    color:
-                                        isMe
+                                    child: Container(
+                                      margin: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      padding: const EdgeInsets.all(12),
+                                      decoration: BoxDecoration(
+                                        color: isMe
                                             ? const Color(0xFF223A5E)
                                             : Colors.grey[300],
-                                    borderRadius: BorderRadius.only(
-                                      topLeft: const Radius.circular(15),
-                                      topRight: const Radius.circular(15),
-                                      bottomLeft:
-                                          isMe
+                                        borderRadius: BorderRadius.only(
+                                          topLeft: const Radius.circular(15),
+                                          topRight: const Radius.circular(15),
+                                          bottomLeft: isMe
                                               ? const Radius.circular(15)
                                               : Radius.zero,
-                                      bottomRight:
-                                          isMe
+                                          bottomRight: isMe
                                               ? Radius.zero
                                               : const Radius.circular(15),
+                                        ),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment: isMe
+                                            ? CrossAxisAlignment.end
+                                            : CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            message['senderName'] ?? 'Unknown',
+                                            style: TextStyle(
+                                              color: isMe
+                                                  ? Colors.white70
+                                                  : Colors.black54,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            message['text'] ?? '',
+                                            style: TextStyle(
+                                              color: isMe
+                                                  ? Colors.white
+                                                  : Colors.black87,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                  child: Text(
-                                    message['text']!,
-                                    style: TextStyle(
-                                      color:
-                                          isMe ? Colors.white : Colors.black87,
-                                    ),
-                                  ),
-                                ),
+                                  );
+                                },
                               );
                             },
                           ),
                         ),
                       ),
                     ),
-                    // Message input bar
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
-                      ),
-                      child: Row(
-                        children: [
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        child: Row(children: [
                           Expanded(
                             child: TextField(
                               controller: _messageController,
@@ -180,21 +210,13 @@ class _ChatScreenState extends State<ChatScreen>
                           ),
                           const SizedBox(width: 8),
                           FloatingActionButton(
-                            onPressed: _sendMessage,
-                            mini: true,
-                            backgroundColor: const Color(0xFF223A5E),
-                            child: const Icon(Icons.send, color: Colors.white),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+                              onPressed: _sendMessage,
+                              mini: true,
+                              backgroundColor: const Color(0xFF223A5E),
+                              child:
+                                  const Icon(Icons.send, color: Colors.white))
+                        ]))
+                  ])))
+        ])));
   }
 }

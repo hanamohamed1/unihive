@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:unihive/core/widgets/main_app_bar.dart';
-import 'package:unihive/features/chat/data/chat_data_manager.dart';
+import 'package:unihive/features/chat/data/firebase_chat_service.dart';
 
 class CreateGroupScreen extends StatefulWidget {
   const CreateGroupScreen({super.key});
@@ -13,7 +13,6 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
   final _formKey = GlobalKey<FormState>();
   final _groupNameController = TextEditingController();
   final _descriptionController = TextEditingController();
-  final _chatDataManager = ChatDataManager();
 
   @override
   void dispose() {
@@ -22,12 +21,11 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
     super.dispose();
   }
 
-  void _createGroup() {
+  Future<void> _createGroup() async {
     if (_formKey.currentState!.validate()) {
-      _chatDataManager.createGroup(
+      await FirebaseChatService.createGroup(
         _groupNameController.text.trim(),
         _descriptionController.text.trim(),
-        'Dr. Current User', // This would come from user authentication
       );
 
       Navigator.pop(context, {
