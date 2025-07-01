@@ -10,20 +10,7 @@ class SheetCubit extends Cubit<SheetState> {
   SheetCubit()
     : super(
         SheetState(
-          submittedSheets: [
-            {
-              'level': 'Level 2 TIS',
-              'subject': 'FLUTTER',
-              'chapter': 'chapter 3',
-              'date': 'Next Week',
-            },
-            {
-              'level': 'Level 3 TIS',
-              'subject': 'PHP',
-              'chapter': 'chapter 2',
-              'date': 'Today',
-            },
-          ],
+          submittedSheets: [],
         ),
       );
 
