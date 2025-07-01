@@ -123,7 +123,7 @@ class _MaterialsDoctorsScreensState extends State<MaterialsDoctorsScreens>
                     width: double.infinity,
                     height: 200,
                     child: Image.asset(
-                      'assets/images/materials.jpg',
+                      'assets/images/exam.jpg',
                       fit: BoxFit.cover,
                       width: double.infinity,
                       height: double.infinity,
