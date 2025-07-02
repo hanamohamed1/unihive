@@ -17,93 +17,106 @@ class _SheetStudentScreenState extends State<SheetStudentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F6FA),
+      backgroundColor: const Color(0xFFF3F6FA), // Base background color
       body: SafeArea(
         child: Column(
           children: [
             _buildHeader(),
             Expanded(
-              child: SingleChildScrollView(
-                child: Container(
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      stops: [0.5, 1],
-                      colors: <Color>[
-                        Colors.transparent,
-                        Color.fromRGBO(16, 48, 84, 0.8)
-                      ],
-                    ),
+              child: Container(
+                // Moved gradient to this container
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: const [0.5, 1],
+                    colors: Theme.of(context).brightness == Brightness.dark
+                        ? [
+                            Colors.transparent,
+                            Colors.black.withOpacity(
+                                0.8), // Use a dark color for dark mode
+                          ]
+                        : [
+                            Colors.white,
+                            const Color.fromRGBO(50, 100, 150, 0.8)
+                          ],
+                    tileMode: TileMode.repeated,
                   ),
-                  padding: const EdgeInsets.all(25.0),
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(
-                          end: 100.0,
-                          start: 40.0,
-                        ),
-                        child: Text(
-                          'Available Sheets',
-                          style: TextStyle(
-                            fontSize: 40,
-                            fontWeight: FontWeight.w900,
-                            color: Color.fromRGBO(16, 48, 84, 1),
+                ),
+                child: SingleChildScrollView(
+                  child: Padding(
+                    // Added Padding here to apply it to the whole scrollable content
+                    padding: const EdgeInsets.all(25.0),
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                            start: 40.0,
+                          ),
+                          child: Text(
+                            'Available Sheets',
+                            style: TextStyle(
+                              fontSize: 40,
+                              fontWeight: FontWeight.w900,
+                              color: Color.fromRGBO(16, 48, 84, 1),
+                            ),
                           ),
                         ),
-                      ),
-                      SizedBox(height: 30.0),
-                      BlocBuilder<SheetCubit, SheetState>(
-                        builder: (context, state) {
-                          if (state.submittedSheets.isEmpty) {
-                            return SizedBox(
-                              height: MediaQuery.of(context).size.height * 0.6,
-                              child: Center(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.assignment_outlined,
-                                      size: 80,
-                                      color: Color.fromRGBO(16, 48, 84, 0.5),
-                                    ),
-                                    SizedBox(height: 20),
-                                    Text(
-                                      'No sheets available yet',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                        color: Color.fromRGBO(16, 48, 84, 0.7),
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                    SizedBox(height: 10),
-                                    Text(
-                                      'Check back later for new assignments',
-                                      style: TextStyle(
-                                        fontSize: 16,
+                        SizedBox(height: 30.0),
+                        BlocBuilder<SheetCubit, SheetState>(
+                          builder: (context, state) {
+                            if (state.submittedSheets.isEmpty) {
+                              return SizedBox(
+                                height:
+                                    MediaQuery.of(context).size.height * 0.6,
+                                child: Center(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.assignment_outlined,
+                                        size: 80,
                                         color: Color.fromRGBO(16, 48, 84, 0.5),
                                       ),
-                                    ),
-                                  ],
+                                      SizedBox(height: 20),
+                                      Text(
+                                        'No sheets available yet',
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          color:
+                                              Color.fromRGBO(16, 48, 84, 0.7),
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      SizedBox(height: 10),
+                                      Text(
+                                        'Check back later for new assignments',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color:
+                                              Color.fromRGBO(16, 48, 84, 0.5),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            );
-                          }
+                              );
+                            }
 
-                          return Column(
-                            children: state.submittedSheets
-                                .asMap()
-                                .entries
-                                .map((entry) {
-                              final index = entry.key;
-                              final sheet = entry.value;
-                              return _buildSheetCard(context, sheet, index);
-                            }).toList(),
-                          );
-                        },
-                      ),
-                    ],
+                            return Column(
+                              children: state.submittedSheets
+                                  .asMap()
+                                  .entries
+                                  .map((entry) {
+                                final index = entry.key;
+                                final sheet = entry.value;
+                                return _buildSheetCard(context, sheet, index);
+                              }).toList(),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -212,15 +225,14 @@ class _SheetStudentScreenState extends State<SheetStudentScreen> {
     );
   }
 
-
   Widget _buildSheetCard(
     BuildContext context,
     Map<String, String> sheet,
     int index,
   ) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      padding: EdgeInsets.all(16),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.grey[300],
         borderRadius: BorderRadius.circular(20),
@@ -229,60 +241,64 @@ class _SheetStudentScreenState extends State<SheetStudentScreen> {
         children: [
           Row(
             children: [
-              Container(
-                width: 160,
-                padding: EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-                decoration: BoxDecoration(
-                  color: Color.fromRGBO(16, 48, 84, 1),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.menu_book,
-                            color: Color(0xFFF3B034), size: 24),
-                        SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            sheet['subject'] ?? 'Subject',
-                            style: TextStyle(
-                              color: Color(0xFFF3B034),
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
+              Expanded(
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: const Color.fromRGBO(16, 48, 84, 1),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.menu_book,
+                              color: Color(0xFFF3B034), size: 24),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              sheet['subject'] ?? 'Subject',
+                              style: const TextStyle(
+                                color: Color(0xFFF3B034),
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            overflow: TextOverflow.ellipsis,
                           ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.chat_bubble_outline,
-                            color: Colors.white, size: 18),
-                        SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            sheet['chapter'] ?? 'Chapter',
-                            style: TextStyle(color: Colors.white, fontSize: 16),
-                            overflow: TextOverflow.ellipsis,
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.chat_bubble_outline,
+                              color: Colors.white, size: 18),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              sheet['chapter'] ?? 'Chapter',
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 16),
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      sheet['level'] ?? 'Level',
-                      style: TextStyle(color: Colors.white, fontSize: 16),
-                    ),
-                  ],
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        sheet['level'] ?? 'Level',
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              SizedBox(width: 16),
+              const SizedBox(width: 16),
               GestureDetector(
                 onTap: () async {
                   FilePickerResult? result =
@@ -299,7 +315,7 @@ class _SheetStudentScreenState extends State<SheetStudentScreen> {
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('No file selected'),
+                        content: const Text('No file selected'),
                         backgroundColor: Colors.orange,
                       ),
                     );
@@ -312,7 +328,7 @@ class _SheetStudentScreenState extends State<SheetStudentScreen> {
                     color: Colors.grey[600],
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Column(
+                  child: const Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.upload, color: Colors.white, size: 30),
@@ -328,18 +344,18 @@ class _SheetStudentScreenState extends State<SheetStudentScreen> {
               ),
             ],
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               Row(
                 children: [
-                  Icon(Icons.calendar_today,
+                  const Icon(Icons.calendar_today,
                       size: 14, color: Color(0xFF103054)),
-                  SizedBox(width: 5),
+                  const SizedBox(width: 5),
                   Text(
                     'Due: ${sheet['date'] ?? 'TBD'}',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
                       color: Color(0xFF103054),
@@ -349,11 +365,12 @@ class _SheetStudentScreenState extends State<SheetStudentScreen> {
               ),
               Row(
                 children: [
-                  Icon(Icons.access_time, size: 14, color: Color(0xFF103054)),
-                  SizedBox(width: 5),
+                  const Icon(Icons.access_time,
+                      size: 14, color: Color(0xFF103054)),
+                  const SizedBox(width: 5),
                   Text(
                     'Status: Pending',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
                       color: Color(0xFF103054),
@@ -368,5 +385,3 @@ class _SheetStudentScreenState extends State<SheetStudentScreen> {
     );
   }
 }
-
-
