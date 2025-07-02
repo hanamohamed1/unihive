@@ -41,3 +41,6 @@
     <!-- Required to query activities that can process text -->
     <queries>
         <intent>
+        </intent>
+    </queries>
+</manifest>
