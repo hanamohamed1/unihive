@@ -107,14 +107,63 @@ class _ChatScreenState extends State<ChatScreen>
                                 FirebaseChatService.getMessages(widget.groupId),
                             builder: (context, snapshot) {
                               if (snapshot.hasError) {
-                                return const Center(
-                                    child: Text('Error loading messages'));
+                                return Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const Icon(Icons.error_outline,
+                                          size: 48, color: Colors.red),
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        'Failed to load messages',
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          color: Colors.grey[600],
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        'Please check your connection',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors.grey[500],
+                                        ),
+                                      ),
+                                      const SizedBox(height: 16),
+                                      ElevatedButton(
+                                        onPressed: () => setState(() {}),
+                                        child: const Text('Retry'),
+                                      ),
+                                    ],
+                                  ),
+                                );
                               }
 
                               if (snapshot.connectionState ==
                                   ConnectionState.waiting) {
                                 return const Center(
-                                    child: CircularProgressIndicator());
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      CircularProgressIndicator(),
+                                      SizedBox(height: 16),
+                                      Text(
+                                        'Loading messages...',
+                                        style: TextStyle(color: Colors.grey),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }
+
+                              if (!snapshot.hasData ||
+                                  snapshot.data!.docs.isEmpty) {
+                                return const Center(
+                                  child: Text(
+                                    'No messages yet',
+                                    style: TextStyle(color: Colors.grey),
+                                  ),
+                                );
                               }
 
                               final messages = snapshot.data!.docs;

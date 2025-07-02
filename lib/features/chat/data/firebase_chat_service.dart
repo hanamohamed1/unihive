@@ -40,7 +40,7 @@ class FirebaseChatService {
       'senderId': currentUserId,
       'senderName': userName,
       'text': text,
-      'timestamp': Timestamp.now(),
+      'timestamp': FieldValue.serverTimestamp(),
     });
   }
 
