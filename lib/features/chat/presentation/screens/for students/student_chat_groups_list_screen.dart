@@ -162,7 +162,7 @@ class _StudentChatGroupsListScreenState
                                 Row(
                                   children: [
                                     Text(
-                                      'Created by: ${group['createdBy']}',
+                                      '',
                                       style: TextStyle(
                                         color: Colors.grey[500],
                                         fontSize: 12,
